@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriGuide | Dietitian Nutrition Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --primary: #2ecc71;
+            --primary-dark: #27ae60;
+            --secondary: #3498db;
+            --secondary-dark: #2980b9;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --light-gray: #bdc3c7;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Main Content */
+        .app-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+            height: fit-content;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+        
+        .sidebar-section h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 8px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 8px;
+            padding-left: 10px;
+        }
+        
+        .feature-item:hover {
+            background-color: rgba(46, 204, 113, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .feature-item.active {
+            background-color: rgba(46, 204, 113, 0.15);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-dark);
+        }
+        
+        /* Main Content Area */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        /* Welcome Banner */
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .welcome-banner h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .welcome-banner p {
+            opacity: 0.9;
+            max-width: 700px;
+        }
+        
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .recipe .card-icon {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--primary);
+        }
+        
+        .scan .card-icon {
+            background-color: rgba(52, 152, 219, 0.2);
+            color: var(--secondary);
+        }
+        
+        .ai .card-icon {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: var(--accent);
+        }
+        
+        .notifications .card-icon {
+            background-color: rgba(155, 89, 182, 0.2);
+            color: #9b59b6;
+        }
+        
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        /* Recipe Section */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .section-title h2 {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .recipe-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .recipe-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .recipe-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .recipe-content {
+            padding: 20px;
+        }
+        
+        .recipe-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .recipe-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .recipe-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        .tag {
+            background-color: var(--light);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* Barcode Scanner Simulation */
+        .scanner-container {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        .scanner-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .scanner-window {
+            width: 100%;
+            height: 300px;
+            background-color: #2c3e50;
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            top: 50%;
+            animation: scan 2s infinite linear;
+        }
+        
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        
+        .scanned-product {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        /* AI Voice Assistant */
+        .voice-assistant-container {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        .voice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .voice-interface {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .voice-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--accent);
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .voice-circle.listening {
+            background-color: rgba(231, 76, 60, 0.2);
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .voice-response {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            padding: 20px;
+            width: 100%;
+            min-height: 100px;
+        }
+        
+        /* Notifications */
+        .notifications-container {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        .notification-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .notification-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: var(--light);
+        }
+        
+        .notification-item.unread {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+        
+        .footer-section p {
+            max-width: 300px;
+            opacity: 0.8;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .recipes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-apple-alt"></i>
+                    <span>NutriGuide</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="#" class="active">Dashboard</a>
+                    <a href="#">Recipes</a>
+                    <a href="#">Meal Plans</a>
+                    <a href="#">Clients</a>
+                    <a href="#">Analytics</a>
+                </div>
+                
+                <div class="user-profile">
+                    <div class="user-avatar">DR</div>
+                    <span>Dr. Sarah Wilson</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Main App Container -->
+    <div class="container">
+        <div class="app-container">
+            <!-- Sidebar with Features -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>App Features</h3>
+                    <div class="feature-item active" data-target="dashboard">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h4>Dashboard</h4>
+                            <p>Overview & analytics</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item" data-target="recipes">
+                        <div class="feature-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div>
+                            <h4>Recipe Database</h4>
+                            <p>500+ healthy recipes</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item" data-target="scanner">
+                        <div class="feature-icon">
+                            <i class="fas fa-barcode"></i>
+                        </div>
+                        <div>
+                            <h4>Barcode Scanner</h4>
+                            <p>Scan food products</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item" data-target="voice">
+                        <div class="feature-icon">
+                            <i class="fas fa-microphone-alt"></i>
+                        </div>
+                        <div>
+                            <h4>AI Voice Assistant</h4>
+                            <p>Nutrition advice via voice</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item" data-target="notifications">
+                        <div class="feature-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div>
+                            <h4>Notifications</h4>
+                            <p>Alerts & reminders</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>Quick Stats</h3>
+                    <div class="stat-item">
+                        <p><strong>Active Clients:</strong> 42</p>
+                        <p><strong>Recipes Created:</strong> 127</p>
+                        <p><strong>Scans This Week:</strong> 68</p>
+                        <p><strong>AI Interactions:</strong> 213</p>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>Upcoming</h3>
+                    <p><strong>Client Consultation:</strong> 2:30 PM</p>
+                    <p><strong>Meal Plan Review:</strong> Tomorrow</p>
+                    <p><strong>Weekly Report:</strong> Friday</p>
+                </div>
+            </aside>
+            
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Welcome Banner -->
+                <section class="welcome-banner">
+                    <h1>Welcome, Dr. Sarah Wilson</h1>
+                    <p>Your nutrition assistant is ready to help. Check client progress, find new recipes, scan products, or ask our AI assistant for nutrition advice.</p>
+                </section>
+                
+                <!-- Dashboard Cards -->
+                <section id="dashboard" class="content-section">
+                    <div class="dashboard-cards">
+                        <div class="card recipe">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Recipe Database</h3>
+                                    <p>Healthy recipes</p>
+                                </div>
+                                <div class="card-icon">
+                                    <i class="fas fa-utensils"></i>
+                                </div>
+                            </div>
+                            <div class="card-value">527</div>
+                            <p>+12 added this week</p>
+                        </div>
+                        
+                        <div class="card scan">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Barcode Scans</h3>
+                                    <p>This month</p>
+                                </div>
+                                <div class="card-icon">
+                                    <i class="fas fa-barcode"></i>
+                                </div>
+                            </div>
+                            <div class="card-value">243</div>
+                            <p>68 scans this week</p>
+                        </div>
+                        
+                        <div class="card ai">
+                            <div class="card-header">
+                                <div>
+                                    <h3>AI Interactions</h3>
+                                    <p>Voice queries</p>
+                                </div>
+                                <div class="card-icon">
+                                    <i class="fas fa-microphone-alt"></i>
+                                </div>
+                            </div>
+                            <div class="card-value">1,247</div>
+                            <p>213 this week</p>
+                        </div>
+                        
+                        <div class="card notifications">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Notifications</h3>
+                                    <p>Unread alerts</p>
+                                </div>
+                                <div class="card-icon">
+                                    <i class="fas fa-bell"></i>
+                                </div>
+                            </div>
+                            <div class="card-value">5</div>
+                            <p>2 require attention</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Recipe Section -->
+                    <div class="section-title">
+                        <h2>Recommended Recipes</h2>
+                        <button class="btn" onclick="showSection('recipes')">View All Recipes</button>
+                    </div>
+                    
+                    <div class="recipes-grid">
+                        <!-- Recipe 1 -->
+                        <div class="recipe-card">
+                            <div class="recipe-image" style="background-image: url('https://images.unsplash.com/photo-1490818387583-1baba5e638af?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1032&q=80');"></div>
+                            <div class="recipe-content">
+                                <h3 class="recipe-title">Mediterranean Quinoa Bowl</h3>
+                                <div class="recipe-meta">
+                                    <span><i class="fas fa-clock"></i> 25 min</span>
+                                    <span><i class="fas fa-fire"></i> 420 cal</span>
+                                    <span><i class="fas fa-user-friends"></i> 2 servings</span>
+                                </div>
+                                <div class="recipe-tags">
+                                    <span class="tag">Vegetarian</span>
+                                    <span class="tag">High Protein</span>
+                                    <span class="tag">Low Carb</span>
+                                </div>
+                                <p>Quinoa with cherry tomatoes, cucumber, olives, and feta cheese with a lemon-herb dressing.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Recipe 2 -->
+                        <div class="recipe-card">
+                            <div class="recipe-image" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');"></div>
+                            <div class="recipe-content">
+                                <h3 class="recipe-title">Salmon with Roasted Veggies</h3>
+                                <div class="recipe-meta">
+                                    <span><i class="fas fa-clock"></i> 35 min</span>
+                                    <span><i class="fas fa-fire"></i> 560 cal</span>
+                                    <span><i class="fas fa-user-friends"></i> 2 servings</span>
+                                </div>
+                                <div class="recipe-tags">
+                                    <span class="tag">Omega-3</span>
+                                    <span class="tag">High Protein</span>
+                                    <span class="tag">Gluten Free</span>
+                                </div>
+                                <p>Atlantic salmon fillet with asparagus, sweet potatoes, and broccoli roasted with herbs.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Recipe 3 -->
+                        <div class="recipe-card">
+                            <div class="recipe-image" style="background-image: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');"></div>
+                            <div class="recipe-content">
+                                <h3 class="recipe-title">Immunity Boosting Smoothie</h3>
+                                <div class="recipe-meta">
+                                    <span><i class="fas fa-clock"></i> 10 min</span>
+                                    <span><i class="fas fa-fire"></i> 280 cal</span>
+                                    <span><i class="fas fa-user-friends"></i> 1 serving</span>
+                                </div>
+                                <div class="recipe-tags">
+                                    <span class="tag">Vegan</span>
+                                    <span class="tag">Vitamin C</span>
+                                    <span class="tag">Antioxidants</span>
+                                </div>
+                                <p>Blend of spinach, mango, pineapple, ginger, and turmeric with almond milk.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Barcode Scanner Section (Hidden by default) -->
+                <section id="scanner" class="scanner-container content-section">
+                    <div class="scanner-header">
+                        <h2>Barcode Scanner</h2>
+                        <button class="btn" id="start-scan">Start Scanning</button>
+                    </div>
+                    
+                    <p>Point your camera at a product barcode to scan and get instant nutrition information.</p>
+                    
+                    <div class="scanner-window">
+                        <div class="scan-line"></div>
+                        <i class="fas fa-barcode" style="font-size: 4rem; margin-bottom: 15px;"></i>
+                        <p>Align barcode within frame</p>
+                    </div>
+                    
+                    <div id="scan-result">
+                        <h3>Last Scanned Product</h3>
+                        <div class="scanned-product">
+                            <h4>Organic Greek Yogurt (Plain)</h4>
+                            <div class="recipe-meta">
+                                <span><i class="fas fa-fire"></i> 120 cal per serving</span>
+                                <span><i class="fas fa-weight"></i> Protein: 18g</span>
+                                <span><i class="fas fa-bread-slice"></i> Carbs: 7g</span>
+                                <span><i class="fas fa-oil-can"></i> Fat: 2g</span>
+                            </div>
+                            <p><strong>Nutrition Grade:</strong> A</p>
+                            <p><strong>Allergens:</strong> Milk</p>
+                            <p><strong>Dietitian Note:</strong> Excellent source of protein and probiotics. Recommended for clients on high-protein diets.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- AI Voice Assistant Section (Hidden by default) -->
+                <section id="voice" class="voice-assistant-container content-section">
+                    <div class="voice-header">
+                        <h2>AI Voice Assistant</h2>
+                        <div class="recipe-meta">
+                            <span><i class="fas fa-brain"></i> Powered by NutriAI</span>
+                            <span><i class="fas fa-history"></i> 1,247 queries answered</span>
+                        </div>
+                    </div>
+                    
+                    <p>Ask nutrition-related questions using your voice. The AI assistant can provide food recommendations, explain nutrition concepts, and help with meal planning.</p>
+                    
+                    <div class="voice-interface">
+                        <div class="voice-circle" id="voice-circle">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        
+                        <div>
+                            <p><strong>Try asking:</strong> "What are good high-protein snacks?" or "How many calories in an avocado?"</p>
+                        </div>
+                        
+                        <div class="voice-response" id="voice-response">
+                            <p><strong>Last interaction:</strong> "What's a healthy breakfast for someone with diabetes?"</p>
+                            <p><strong>AI Response:</strong> "A balanced breakfast for diabetes management could include: 2 eggs, 1 slice of whole-grain toast, ½ avocado, and a small serving of berries. This provides protein, healthy fats, and fiber to help stabilize blood sugar levels."</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Notifications Section (Hidden by default) -->
+                <section id="notifications" class="notifications-container content-section">
+                    <div class="section-title">
+                        <h2>Notifications & Alerts</h2>
+                        <button class="btn" id="mark-all-read">Mark All as Read</button>
+                    </div>
+                    
+                    <div class="notification-list">
+                        <div class="notification-item unread">
+                            <div class="notification-icon">
+                                <i class="fas fa-user-clock"></i>
+                            </div>
+                            <div>
+                                <h4>Client Check-in Reminder</h4>
+                                <p>Michael Chen is due for a weekly check-in. Last progress report shows 2.3kg weight loss.</p>
+                                <small>10 minutes ago</small>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-item unread">
+                            <div class="notification-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div>
+                                <h4>New Recipe Suggestion</h4>
+                                <p>AI has generated a new low-carb recipe based on your client's preferences.</p>
+                                <small>2 hours ago</small>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Database Updated</h4>
+                                <p>Food nutrition database has been updated with 127 new products.</p>
+                                <small>Yesterday</small>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <h4>Weekly Report Ready</h4>
+                                <p>Client progress analytics for last week are now available.</p>
+                                <small>2 days ago</small>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div>
+                                <h4>App Update Available</h4>
+                                <p>Version 2.1.3 with improved barcode scanning is ready to install.</p>
+                                <small>3 days ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>NutriGuide</h3>
+                    <p>Professional nutrition assistant for dietitians. Recipe database, barcode scanning, AI voice assistant, and client management tools.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Features</h3>
+                    <div class="footer-links">
+                        <a href="#">Recipe Database</a>
+                        <a href="#">Barcode Scanner</a>
+                        <a href="#">AI Voice Assistant</a>
+                        <a href="#">Client Analytics</a>
+                        <a href="#">Meal Planning</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <div class="footer-links">
+                        <a href="#">support@nutriguide.com</a>
+                        <a href="#">+1 (555) 123-4567</a>
+                        <a href="#">Developer Documentation</a>
+                        <a href="#">API Access</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 NutriGuide. Designed for dietitians. All dummy data for demonstration.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Feature navigation
+        document.querySelectorAll('.feature-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all features
+                document.querySelectorAll('.feature-item').forEach(feature => {
+                    feature.classList.remove('active');
+                });
+                
+                // Add active class to clicked feature
+                this.classList.add('active');
+                
+                // Get target section
+                const target = this.getAttribute('data-target');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show target section
+                document.getElementById(target).style.display = 'block';
+            });
+        });
+        
+        // Show specific section
+        function showSection(sectionId) {
+            // Hide all content sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show target section
+            document.getElementById(sectionId).style.display = 'block';
+            
+            // Update active feature in sidebar
+            document.querySelectorAll('.feature-item').forEach(feature => {
+                feature.classList.remove('active');
+                if (feature.getAttribute('data-target') === sectionId) {
+                    feature.classList.add('active');
+                }
+            });
+        }
+        
+        // Barcode Scanner Simulation
+        document.getElementById('start-scan').addEventListener('click', function() {
+            const scannerWindow = document.querySelector('.scanner-window');
+            const scanResult = document.getElementById('scan-result');
+            
+            // Show scanning animation
+            this.textContent = 'Scanning...';
+            this.disabled = true;
+            
+            // Simulate scanning process
+            setTimeout(() => {
+                // Show result after 3 seconds
+                this.textContent = 'Scan Complete';
+                
+                // Update product info with random data
+                const products = [
+                    {name: "Whole Grain Bread", cal: 110, protein: 5, carbs: 20, fat: 1.5, grade: "B", note: "Good source of fiber. Recommend for clients needing more whole grains."},
+                    {name: "Almond Milk Unsweetened", cal: 30, protein: 1, carbs: 1, fat: 2.5, grade: "A", note: "Low-calorie dairy alternative. Suitable for vegan and lactose-intolerant clients."},
+                    {name: "Protein Bar (Chocolate)", cal: 200, protein: 20, carbs: 22, fat: 8, grade: "C", note: "High protein but also high in added sugars. Suggest as occasional snack only."},
+                    {name: "Fresh Salmon Fillet", cal: 180, protein: 25, carbs: 0, fat: 8, grade: "A+", note: "Excellent source of omega-3 fatty acids and high-quality protein."}
+                ];
+                
+                const randomProduct = products[Math.floor(Math.random() * products.length)];
+                
+                scanResult.innerHTML = `
+                    <h3>Scanned Product</h3>
+                    <div class="scanned-product">
+                        <h4>${randomProduct.name}</h4>
+                        <div class="recipe-meta">
+                            <span><i class="fas fa-fire"></i> ${randomProduct.cal} cal per serving</span>
+                            <span><i class="fas fa-weight"></i> Protein: ${randomProduct.protein}g</span>
+                            <span><i class="fas fa-bread-slice"></i> Carbs: ${randomProduct.carbs}g</span>
+                            <span><i class="fas fa-oil-can"></i> Fat: ${randomProduct.fat}g</span>
+                        </div>
+                        <p><strong>Nutrition Grade:</strong> ${randomProduct.grade}</p>
+                        <p><strong>Dietitian Note:</strong> ${randomProduct.note}</p>
+                    </div>
+                `;
+                
+                // Reset button after 2 seconds
+                setTimeout(() => {
+                    this.textContent = 'Start Scanning';
+                    this.disabled = false;
+                }, 2000);
+            }, 3000);
+        });
+        
+        // AI Voice Assistant Simulation
+        const voiceCircle = document.getElementById('voice-circle');
+        const voiceResponse = document.getElementById('voice-response');
+        let isListening = false;
+        
+        voiceCircle.addEventListener('click', function() {
+            if (!isListening) {
+                // Start listening
+                isListening = true;
+                this.classList.add('listening');
+                this.innerHTML = '<i class="fas fa-stop"></i>';
+                
+                // Simulate AI processing
+                setTimeout(() => {
+                    // Questions and responses
+                    const interactions = [
+                        {
+                            question: "What are good high-protein vegetarian foods?",
+                            response: "Excellent vegetarian protein sources include: lentils (18g per cup), chickpeas (15g per cup), tofu (20g per ½ cup), tempeh (31g per cup), Greek yogurt (17g per 6oz), and quinoa (8g per cup. These provide complete or complementary proteins for vegetarian diets."
+                        },
+                        {
+                            question: "How can I reduce sodium in my diet?",
+                            response: "To reduce sodium: 1) Cook at home using fresh ingredients, 2) Use herbs and spices instead of salt, 3) Rinse canned vegetables and beans, 4) Choose low-sodium versions of products, 5) Limit processed foods and restaurant meals. Aim for less than 2300mg daily, ideally 1500mg for those with hypertension."
+                        },
+                        {
+                            question: "What's a healthy snack for energy?",
+                            response: "For sustained energy, try: apple slices with almond butter, Greek yogurt with berries, a handful of nuts and dried fruit, whole-grain crackers with hummus, or a small smoothie with protein powder. These provide a balance of complex carbs, protein, and healthy fats."
+                        }
+                    ];
+                    
+                    const randomInteraction = interactions[Math.floor(Math.random() * interactions.length)];
+                    
+                    voiceResponse.innerHTML = `
+                        <p><strong>You asked:</strong> "${randomInteraction.question}"</p>
+                        <p><strong>AI Response:</strong> ${randomInteraction.response}</p>
+                    `;
+                    
+                    // Stop listening
+                    isListening = false;
+                    voiceCircle.classList.remove('listening');
+                    voiceCircle.innerHTML = '<i class="fas fa-microphone"></i>';
+                }, 3000);
+            } else {
+                // Stop listening
+                isListening = false;
+                this.classList.remove('listening');
+                this.innerHTML = '<i class="fas fa-microphone"></i>';
+            }
+        });
+        
+        // Mark all notifications as read
+        document.getElementById('mark-all-read').addEventListener('click', function() {
+            document.querySelectorAll('.notification-item.unread').forEach(item => {
+                item.classList.remove('unread');
+            });
+            
+            // Update dashboard count
+            document.querySelector('.notifications .card-value').textContent = '0';
+        });
+        
+        // Initialize the app with dashboard visible
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide all sections except dashboard initially
+            document.querySelectorAll('.content-section').forEach(section => {
+                if (section.id !== 'dashboard') {
+                    section.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
